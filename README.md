@@ -14,6 +14,12 @@ repainted:
 
 Shapes persist across frames, so each keeps a fixed ID through the clip.
 
+
+
+https://github.com/user-attachments/assets/ece6e8fa-9869-4c4a-9091-710468bc2bac
+
+
+
 ## Results
 
 Eight held-out DAVIS clips, 30 frames each, starting from 2,816 shapes. PSNR at frame 29:
