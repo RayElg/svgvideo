@@ -1,0 +1,103 @@
+<main>
+  <header class="masthead">
+    <div class="brand">
+      <h1>svgvideo</h1>
+      <p>Turns video into SVG frames by tracking shapes from frame to frame in the browser.</p>
+    </div>
+    <div class="runtime-box">
+      <span class="badge" id="devline">Detecting backend…</span>
+      <span class="runtime-sub"><a href="https://github.com/RayElg/svgvideo">Code &amp; training</a> · <a href="https://rynr.dev/svgpainter/">SVG Painter</a></span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-run">
+    <h2 class="section-title" id="h-run">Browser tracker</h2>
+    <div class="picker-bar" aria-label="Clip and starting shapes">
+      <div class="pick">
+        <span class="pick-label">Clip:</span>
+        <span class="seg" id="clip"></span>
+        <span class="upload-group">
+          <label class="file-btn" id="file-label">Your own video…<input type="file" id="file" accept="video/*"></label>
+          <select id="up-len" aria-label="Length to read from your video" title="Maximum length to read from your video"><option value="48">2 s</option><option value="96" selected>4 s</option><option value="192">8 s</option></select>
+        </span>
+      </div>
+      <div class="pick">
+        <span class="pick-label">Shapes at start:</span>
+        <span class="seg" id="budget"><button type="button" data-v="32">32</button><button type="button" data-v="64">64</button><button type="button" data-v="352">352</button><button type="button" data-v="896">896</button><button type="button" data-v="2816">2,816</button></span>
+      </div>
+    </div>
+
+    <div class="stage-toolbar">
+      <div class="view-toggles">
+        <span class="opt">Passes <span class="seg" id="passes"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></span></span>
+        <span class="opt">Creation rounds <span class="seg" id="rounds"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></span></span>
+        <span class="opt">Keep rule <span class="seg" id="keep"><button type="button" data-v="cost">Removal cost</button><button type="button" data-v="vis">Visible area</button></span></span>
+        <span class="opt">Backend <span class="seg" id="backend"><button type="button" data-v="webgpu" id="be-webgpu">WebGPU</button><button type="button" data-v="wasm" id="be-wasm">CPU (WASM)</button></span></span>
+        <span class="opt">Precision <span class="seg" id="prec"><button type="button" data-v="16" id="prec16">Half</button><button type="button" data-v="32">Full</button></span></span>
+        <span class="opt">Show as <span class="seg" id="render-as"><button type="button" data-v="svg">SVG</button><button type="button" data-v="png">PNG</button></span></span>
+      </div>
+    </div>
+    <p class="note" id="svg-note">SVG renders live vector shapes and may be slow to animate at high shape counts — switch to PNG for faster playback.</p>
+
+    <div class="stage">
+      <figure class="frame">
+        <figcaption><span>Source</span><span class="meta">512 × 512</span></figcaption>
+        <div class="pane"><canvas id="src" width="512" height="512" aria-label="Source frame"></canvas></div>
+      </figure>
+      <figure class="frame">
+        <figcaption>
+          <span>Tracked shapes</span>
+          <span class="seg small" id="mode"><button type="button" data-v="fill">Fill</button><button type="button" data-v="outline">Outlines</button></span>
+        </figcaption>
+        <div class="pane"><canvas id="view" width="512" height="512" aria-label="Tracked shapes" hidden></canvas><svg id="svg-view" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-label="Tracked shapes"><defs id="svg-defs"></defs><rect width="512" height="512" fill="#fff"></rect><g id="svg-fill"></g><rect id="svg-fade" width="512" height="512" fill="#fff" fill-opacity="0.62" style="display:none"></rect><g id="svg-out" style="display:none"></g></svg><div class="pane-pill" id="pane-pill" hidden></div></div>
+      </figure>
+    </div>
+
+    <div class="controls" aria-label="Run">
+      <div class="controls-row">
+        <button type="button" class="ctl primary" id="go" disabled>Loading…</button>
+        <button type="button" class="ctl" id="stop" hidden>Stop</button>
+        <span class="msg" id="status" role="status">Checking available backends…</span>
+      </div>
+      <div class="progress-wrap" id="prog-wrap" hidden>
+        <div class="progress-head">
+          <span class="progress-phase"><span class="pulse" aria-hidden="true"></span><span id="prog-label">Preparing…</span></span>
+          <span class="progress-meta" id="prog-meta"></span>
+        </div>
+        <div class="progress-track" role="progressbar" id="prog-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="prog-fill"></div>
+        </div>
+      </div>
+      <div class="live" id="live">–</div>
+      <div class="controls-row" id="after" hidden>
+        <button type="button" class="ctl" id="replay">Replay</button>
+        <button type="button" class="ctl" id="dl-video">Save video</button>
+        <button type="button" class="ctl" id="dl-svg">Save SVG frames (.zip)</button>
+        <span class="msg" id="dl-status"></span>
+      </div>
+      <p class="note" id="up-note">Your video is decoded locally (not uploaded), centre-cropped at 24 fps, and its first frame is painted by SVG Painter (~125 MB, downloaded once).</p>
+    </div>
+  </section>
+
+  <section class="card result-card" id="result" hidden>
+    <h2 class="card-title"><span>This run</span><span class="sub" id="r-set">–</span></h2>
+    <div class="stats-grid">
+      <div class="stat-item"><span class="k">Time per frame</span><span class="v"><span id="r-ms">–</span> ms</span></div>
+      <div class="stat-item"><span class="k">Frames per second</span><span class="v" id="r-fps">–</span></div>
+      <div class="stat-item"><span class="k">Quality (mean PSNR)</span><span class="v"><span id="r-psnr">–</span> dB</span></div>
+      <div class="stat-item"><span class="k">Shapes at end</span><span class="v" id="r-n">–</span></div>
+    </div>
+    <div class="bar" id="r-bar" aria-hidden="true"></div>
+    <div class="legend" id="r-legend"></div>
+  </section>
+
+  <section class="reels" aria-labelledby="h-reels">
+    <h2 class="section-title" id="h-reels">Demo reels</h2>
+    <div class="reel-list" id="reels"></div>
+  </section>
+
+  <footer class="credit">
+    <span>First frame painted by <a href="https://github.com/RayElg/svgpainter">SVG Painter</a>; subsequent frames move, refine, add and drop shapes.</span>
+    <span id="credits"></span>
+  </footer>
+</main>

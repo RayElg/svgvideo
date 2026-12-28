@@ -1,0 +1,81 @@
+{
+ "frames": 60,
+ "meta32": {
+  "n_feat": 76,
+  "attn_k": 32,
+  "enc_once": 0,
+  "grad": 1,
+  "bounded": 1,
+  "prior_w": 0.9521095156669617,
+  "half": false,
+  "files": {
+   "down": 252,
+   "flow_enc": 1853571,
+   "flow_dec": 2597790,
+   "occ": 543833,
+   "step_enc": 5023703,
+   "step_a": 11371562,
+   "step_b": 11044848,
+   "create": 3832158
+  }
+ },
+ "meta16": {
+  "n_feat": 76,
+  "attn_k": 32,
+  "enc_once": 0,
+  "grad": 1,
+  "bounded": 1,
+  "prior_w": 0.9521095156669617,
+  "half": true,
+  "files": {
+   "down": 252,
+   "flow_enc": 928955,
+   "flow_dec": 1386690,
+   "occ": 543833,
+   "step_enc": 2518767,
+   "step_a": 5768082,
+   "step_b": 5604676,
+   "create": 1928205
+  }
+ },
+ "clips": [
+  "black-cat",
+  "cheetah",
+  "monarch"
+ ],
+ "credits": "Clips (CC0, Wikimedia Commons): “Black Cat walking” by Dzkouslavia; “Rozi the cheetah running at the Cincinnati Zoo” by HAV0Xunderscore; “Monarch butterfly 1” by Truem.",
+ "painter": "../svgpainter/",
+ "plans": {
+  "32": "1:32",
+  "64": "1:64",
+  "352": "1:96,2:64",
+  "896": "1:256,2:128,4:8",
+  "2816": "1:256,2:128,4:64,8:16"
+ },
+ "reels": [
+  {
+   "name": "black-cat",
+   "title": "Black cat walking",
+   "video": "reels/black-cat.mp4",
+   "poster": "reels/black-cat.jpg",
+   "svg": "reels/black-cat-svg.zip",
+   "meta": "192 frames · 2,816 to 3,697 shapes · 22.41 dB mean · 80% 10-frame survival"
+  },
+  {
+   "name": "cheetah",
+   "title": "Cheetah running behind a sign",
+   "video": "reels/cheetah.mp4",
+   "poster": "reels/cheetah.jpg",
+   "svg": "reels/cheetah-svg.zip",
+   "meta": "192 frames · 2,816 to 2,045 shapes · 29.49 dB mean · 62% 10-frame survival"
+  },
+  {
+   "name": "monarch",
+   "title": "Monarch butterfly on a flower",
+   "video": "reels/monarch.mp4",
+   "poster": "reels/monarch.jpg",
+   "svg": "reels/monarch-svg.zip",
+   "meta": "192 frames · 2,816 to 3,635 shapes · 28.56 dB mean · 86% 10-frame survival"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Datasets, training outputs & model binaries
+data/
+out/
+runs/
+weights/
+frames/
+clips/
+*.pt
+*.pth
+*.onnx
+
+# Web build, vendored runtime & packaged site archive
+web/dist/
+web/model*/
+web/vendor/
+web/node_modules/
+svgvideo-site.zip
+*.zip
+
+# Local environment & editor/OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.swp
+*~

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "svgvideo"
+version = "0.1.0"
+description = "Video to SVG: track a field of vector shapes through a video"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.4",
+  "numpy",
+  "pillow",
+  "imageio[ffmpeg]",
+  "svg-painter @ git+https://github.com/RayElg/svgpainter",
+]
+
+[project.optional-dependencies]
+train = ["torchvision"]
+web = ["onnx", "onnxruntime"]
+
+[project.urls]
+Homepage = "https://github.com/RayElg/svgvideo"
+
+[tool.setuptools]
+packages = ["svgvideo"]
